@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>ПЕРВЫЕ ДЕНЬГИ — MVP</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--gold:#e7bd69;--muted:#a9a9a9;--white:#f7f5ef;--line:#353535}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:560px;margin:auto;min-height:100dvh;padding:18px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}
+.logo{font-weight:900;letter-spacing:.08em;color:var(--gold);font-size:18px}.tag{font-size:11px;color:var(--gold);border:1px solid #715a30;border-radius:20px;padding:5px 9px}
+h1{font-size:31px;line-height:1.08;margin:10px 0 12px}h2{font-size:21px;margin:0 0 12px}p{color:var(--muted);margin:0 0 16px}
+.hero,.card{background:linear-gradient(145deg,#222,#171717);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
+.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:800}
+button,.btn{border:0;border-radius:13px;padding:14px 16px;background:var(--gold);color:#17130b;font-weight:800;font-size:15px;width:100%;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:15px;min-height:90px}
+.tile b{display:block;margin-top:8px}.icon{font-size:23px}
+label{display:block;font-weight:700;margin:18px 0 9px}
+.options{display:grid;gap:8px}.opt{padding:13px 14px;border:1px solid var(--line);background:var(--panel);border-radius:12px;color:var(--white);text-align:left;font-weight:500}.opt.active{border-color:var(--gold);background:#302719}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--white);font:inherit}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.bar{height:6px;background:#333;border-radius:9px;overflow:hidden;margin:12px 0 20px}.bar span{display:block;height:100%;background:var(--gold);width:25%}
+.result{border:1px solid #715a30;background:#211d15;padding:15px;border-radius:15px;margin:10px 0}
+.pill{display:inline-block;border:1px solid #715a30;color:var(--gold);border-radius:20px;padding:4px 9px;font-size:11px;margin:3px 4px 3px 0}
+.list{padding-left:20px;color:#dedbd3}.list li{margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151515ed;border-top:1px solid var(--line);display:flex;justify-content:center;gap:0;padding:9px max(8px,calc((100vw - 560px)/2)) calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+nav button{width:25%;background:transparent;color:var(--muted);font-size:11px;padding:8px 2px;border-radius:9px}nav button.active{color:var(--gold)}
+footer{margin-top:22px;color:#777;font-size:11px;text-align:center}
+</style></head>
+<body><main class="app">
+<header><div class="logo">ПЕРВЫЕ ДЕНЬГИ</div><span class="tag">MVP · БЕТА</span></header>
+<section id="home">
+ <div class="hero"><div class="eyebrow">ТВОЯ ТОЧКА СТАРТА</div><h1>Найди способ начать зарабатывать</h1><p>Подберём направление под твой бюджет и время. Поможем подготовить предложение и сделать первые шаги.</p><button onclick="show('quiz')">Подобрать заработок →</button></div>
+ <div class="grid">
+  <div class="tile"><span class="icon">💡</span><b>Идеи заработка</b><span class="small">Направления для старта</span></div>
+  <div class="tile"><span class="icon">✍️</span><b>Объявления</b><span class="small">Тексты для клиентов</span></div>
+  <div class="tile"><span class="icon">🧮</span><b>Калькулятор</b><span class="small">Расходы и прибыль</span></div>
+  <div class="tile"><span class="icon">🎯</span><b>План действий</b><span class="small">Пошаговый запуск</span></div>
+ </div>
+ <div class="card"><div class="eyebrow">СТАРТОВЫЙ НАБОР</div><h2>Всё необходимое в одном месте</h2><p>Подбор идеи, шаблоны, расчёты и план на первые 3 дня.</p><div class="pill">Доступ 490 ₽</div><div class="pill">Для всей России</div><div class="pill">С телефона</div></div>
+</section>
+<section id="quiz" class="hidden">
+ <div class="eyebrow">ПОДБОР НАПРАВЛЕНИЯ</div><h1>Расскажи о своих возможностях</h1><div class="bar"><span id="progress"></span></div>
+ <div id="q1"><label>1. Какой у тебя стартовый бюджет?</label><div class="options" data-key="budget"><button class="opt" data-v="0">0 ₽</button><button class="opt" data-v="1000">До 1 000 ₽</button><button class="opt active" data-v="5000">До 5 000 ₽</button><button class="opt" data-v="10000">До 10 000 ₽</button><button class="opt" data-v="30000">До 30 000 ₽</button></div><button style="margin-top:18px" onclick="next(1)">Далее</button></div>
+ <div id="q2" class="hidden"><label>2. Сколько времени готов уделять?</label><div class="options" data-key="time"><button class="opt" data-v="30 минут">30 минут в день</button><button class="opt active" data-v="1–2 часа">1–2 часа в день</button><button class="opt" data-v="3–4 часа">3–4 часа в день</button><button class="opt" data-v="полный день">Полный день</button></div><button style="margin-top:18px" onclick="next(2)">Далее</button></div>
+ <div id="q3" class="hidden"><label>3. Какой у тебя опыт?</label><div class="options" data-key="experience"><button class="opt active" data-v="нет опыта">Нет опыта</button><button class="opt" data-v="немного опыта">Немного опыта</button><button class="opt" data-v="опыт продаж">Есть опыт продаж</button></div><button style="margin-top:18px" onclick="next(3)">Далее</button></div>
+ <div id="q4" class="hidden"><label>4. Какая у тебя цель?</label><div class="options" data-key="goal"><button class="opt active" data-v="дополнительный доход">Дополнительный доход</button><button class="opt" data-v="основной заработок">Основной заработок</button><button class="opt" data-v="свой бизнес">Создать свой бизнес</button></div><button style="margin-top:18px" onclick="recommend()">Получить варианты</button></div>
+</section>
+<section id="ideas" class="hidden"><div class="eyebrow">КАТАЛОГ</div><h1>Направления для старта</h1>
+ <div class="card"><span class="pill">Низкий порог входа</span><h2>Цифровые услуги</h2><p>Оформление объявлений, карточек товаров, простые дизайны и тексты.</p><button class="secondary" onclick="openPlan('Цифровые услуги')">Посмотреть план</button></div>
+ <div class="card"><span class="pill">Нужен товар</span><h2>Перепродажа вещей</h2><p>Поиск недооценённых товаров, проверка спроса и продажа с наценкой.</p><button class="secondary" onclick="openPlan('Перепродажа вещей')">Посмотреть план</button></div>
+ <div class="card"><span class="pill">Без закупки товара</span><h2>Услуги для местного бизнеса</h2><p>Помощь небольшим компаниям с объявлениями, контентом и простыми задачами.</p><button class="secondary" onclick="openPlan('Услуги для бизнеса')">Посмотреть план</button></div>
+</section>
+<section id="tools" class="hidden"><div class="eyebrow">ИНСТРУМЕНТЫ</div><h1>Калькулятор прибыли</h1><div class="card">
+ <label>Цена продажи, ₽</label><input id="sale" type="number" value="1500" oninput="calc()">
+ <label>Закупка / себестоимость, ₽</label><input id="cost" type="number" value="600" oninput="calc()">
+ <label>Прочие расходы, ₽</label><input id="extra" type="number" value="150" oninput="calc()">
+ <div class="result"><div class="small">Расчётная прибыль до налогов</div><h1 id="profit">750 ₽</h1><div class="small" id="margin">Маржинальность: 50%</div></div>
+ <p class="small">Расчёт ориентировочный. Учти комиссии площадок, доставку, возвраты, налоги и рекламу.</p></div>
+</section>
+<section id="plan" class="hidden"><div class="eyebrow">ТВОЙ ПЛАН</div><h1 id="planTitle">План запуска</h1><div class="card"><h2>Первые 3 дня</h2><ol class="list"><li>Изучи 10 похожих предложений и выпиши цены.</li><li>Сформулируй конкретную услугу или выбери товар.</li><li>Подготовь объявление с фотографиями и понятным предложением.</li><li>Опубликуй его и отвечай на вопросы потенциальных клиентов.</li><li>Записывай просмотры, обращения, расходы и результаты.</li></ol><p class="small">Результат не гарантирован: проверяй спрос небольшими шагами и не вкладывай деньги, которые не готов потерять.</p></div><button onclick="show('ideas')">Вернуться к идеям</button></section>
+<section id="profile" class="hidden"><div class="eyebrow">ПРОФИЛЬ</div><h1>Твой старт</h1><div class="card"><h2>Стартовый набор</h2><p>План, шаблоны и инструменты для запуска.</p><div class="result"><div class="small">Планируемая цена доступа</div><h1>490 ₽</h1><span class="pill">Бессрочный доступ</span></div><button onclick="alert('В демоверсии оплата не подключена. В рабочей версии здесь будет безопасная платёжная форма.')">Получить полный доступ</button></div><p class="small">Это тестовый прототип. Регистрация, хранение прогресса, ИИ и платежи пока не подключены.</p></section>
+<footer>ПЕРВЫЕ ДЕНЬГИ · Демонстрационный прототип</footer>
+</main>
+<nav><button class="active" data-page="home" onclick="nav('home',this)">⌂<br>Главная</button><button data-page="ideas" onclick="nav('ideas',this)">✦<br>Идеи</button><button data-page="tools" onclick="nav('tools',this)">▦<br>Инструменты</button><button data-page="profile" onclick="nav('profile',this)">○<br>Профиль</button></nav>
+<script>
+const answers={budget:"5000",time:"1–2 часа",experience:"нет опыта",goal:"дополнительный доход"};
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function nav(id,el){show(id);document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+document.querySelectorAll('.options').forEach(group=>group.addEventListener('click',e=>{let b=e.target.closest('button.opt');if(!b)return;group.querySelectorAll('.opt').forEach(x=>x.classList.remove('active'));b.classList.add('active');answers[group.dataset.key]=b.dataset.v}));
+function next(n){document.getElementById('q'+n).classList.add('hidden');document.getElementById('q'+(n+1)).classList.remove('hidden');document.querySelector('#progress').style.width=((n+1)*25)+'%'}
+function recommend(){show('plan');document.getElementById('planTitle').textContent='Твои варианты старта';let title=Number(answers.budget)<=1000?'Цифровые услуги и помощь продавцам':Number(answers.budget)<=5000?'Цифровые услуги или небольшая перепродажа':'Перепродажа и услуги для бизнеса';document.querySelector('#plan .card h2').textContent=title;document.querySelector('#plan .list').innerHTML='<li>Выбери одно направление и определи конкретного клиента.</li><li>Проверь цены и спрос минимум по 10 предложениям.</li><li>Подготовь одно понятное предложение и объявление.</li><li>Размести его на подходящей площадке и начни отвечать на обращения.</li><li>Оцени фактические расходы и отклик, затем реши, стоит ли масштабировать.</li>'}
+function openPlan(name){show('plan');document.getElementById('planTitle').textContent=name;document.querySelector('#plan .card h2').textContent='Первые 3 дня: '+name}
+function calc(){let s=+document.getElementById('sale').value||0,c=+document.getElementById('cost').value||0,e=+document.getElementById('extra').value||0,p=s-c-e;document.getElementById('profit').textContent=p.toLocaleString('ru-RU')+' ₽';document.getElementById('margin').textContent='Маржинальность: '+(s?Math.round(p/s*100):0)+'%'}
+</script></body></html>
